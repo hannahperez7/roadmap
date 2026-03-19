@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squarespace × Haus Testing Roadmap 2025</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;background:#fff;color:#131316;padding:28px;}
+.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;}
+.header-left h1{font-size:15px;font-weight:500;margin-bottom:3px;}
+.header-left .sub{font-size:11px;color:#6b788c;}
+.haus-badge{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:500;color:#6b788c;letter-spacing:0.05em;text-transform:uppercase;border:0.5px solid #d6dae1;border-radius:6px;padding:5px 10px;}
+.haus-dot{width:8px;height:8px;border-radius:50%;background:#0251f2;}
+.tags{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;}
+.gantt-wrap{overflow-x:auto;}
+table{border-collapse:collapse;min-width:1040px;width:100%;}
+thead th{font-size:10px;font-weight:500;color:#8995a7;text-align:center;padding:4px 2px 8px;border-bottom:1.5px solid #edeef1;letter-spacing:0.04em;text-transform:uppercase;}
+thead th.label-col{text-align:left;padding-left:8px;min-width:224px;width:224px;}
+thead th.spend-col{text-align:right;padding-right:8px;min-width:72px;width:72px;}
+thead th.month-col{min-width:60px;}
+tbody tr{border-bottom:0.5px solid #f6f7f9;}
+tbody tr:hover{background:#f6f7f9;}
+td.label-col{padding:5px 8px;min-width:224px;width:224px;vertical-align:middle;}
+td.label-col .name{font-size:12px;font-weight:500;color:#131316;display:block;}
+td.label-col .meta{font-size:10px;color:#8995a7;display:block;margin-top:1px;}
+td.spend-col{padding:5px 8px;min-width:72px;width:72px;vertical-align:middle;text-align:right;font-size:11px;font-weight:500;}
+td.cell-span{padding:3px 0;vertical-align:middle;height:36px;}
+.bar-wrap{position:relative;height:22px;width:100%;}
+.bar{position:absolute;height:100%;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;}
+.bar-post{position:absolute;height:100%;border-radius:3px;opacity:1;}
+.section-header td{background:#f6f7f9;font-size:10px;font-weight:500;color:#586377;padding:6px 8px;letter-spacing:0.06em;text-transform:uppercase;border-top:1px solid #edeef1;}
+.milestone-row td{background:transparent;}
+.b-xl   {background:#0251f2;color:#fff;}
+.b-high {background:#3478f5;color:#fff;}
+.b-mid  {background:#7aaaf8;color:#131316;}
+.b-low  {background:#ccdcfd;color:#0251f2;}
+.b-post {background:#edf7ff;border:1px dashed #7aaaf8;}
+.b-ts      {background:#3bfac0;color:#131316;}
+.b-ts-post {background:#d0fdf0;border:1px dashed #3bfac0;}
+.b-opt-spend    {background:#363b44;color:#fff;}
+.b-opt-creative {background:#8995a7;color:#fff;}
+.b-data {background:#edeef1;color:#586377;border:1px dashed #b3bac6;}
+.sn-xl   {color:#0251f2;}
+.sn-high {color:#3478f5;}
+.sn-mid  {color:#7aaaf8;}
+.sn-low  {color:#8995a7;}
+.sn-ts   {color:#0f9e78;}
+.risk-badge{font-size:9px;font-weight:500;padding:1px 5px;border-radius:8px;margin-left:4px;background:#fff0e0;color:#b85c00;vertical-align:middle;display:inline-block;}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;font-size:11px;color:#586377;align-items:center;padding-top:14px;border-top:0.5px solid #edeef1;}
+.li{display:flex;align-items:center;gap:5px;}
+.ls{width:11px;height:11px;border-radius:2px;display:inline-block;flex-shrink:0;}
+.ld{width:8px;height:8px;border-radius:50%;border:2px solid;display:inline-block;flex-shrink:0;}
+.lsep{width:1px;height:14px;background:#edeef1;margin:0 2px;}
+.slot-row td{background:transparent;padding:0;}
+.slot-bar-wrap{position:relative;height:6px;width:100%;}
+.slot-seg{position:absolute;height:100%;font-size:0;}
+.btns{display:flex;gap:8px;margin-top:14px;}
+.btn{padding:6px 14px;font-size:11px;font-family:inherit;border:0.5px solid #d6dae1;border-radius:6px;background:#fff;cursor:pointer;color:#363b44;font-weight:500;}
+.btn:hover{background:#f6f7f9;}
+.btn-primary{background:#0251f2;color:#fff;border-color:#0251f2;}
+.btn-primary:hover{background:#0344c8;}
+.note{font-size:11px;color:#8995a7;margin-top:14px;line-height:1.7;border-top:0.5px solid #edeef1;padding-top:10px;max-width:900px;}
+.note strong{color:#363b44;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Squarespace — Incrementality Testing Roadmap 2025</h1>
+    <p class="sub">May – Dec 2025 &nbsp;·&nbsp; April = data onboarding &nbsp;·&nbsp; Max 2 concurrent tests incl. PTW &nbsp;·&nbsp; 1 time series at a time</p>
+  </div>
+  <div class="haus-badge"><span class="haus-dot"></span>Powered by Haus</div>
+</div>
+
+<div class="tags">
+  <span class="tag" style="background:#edf7ff;color:#0251f2;">Website Builder</span>
+  <span class="tag" style="background:#d0fdf0;color:#0f9e78;">Domains</span>
+  <span class="tag" style="background:#f6f7f9;color:#586377;">Both products</span>
+  <span class="tag" style="background:#363b44;color:#fff;">Optimization test</span>
+</div>
+
+<div class="gantt-wrap">
+<table id="gantt">
+<thead>
+<tr>
+  <th class="label-col">Channel / test</th>
+  <th class="spend-col">Mo. spend</th>
+  <th class="month-col">Apr</th>
+  <th class="month-col">May</th>
+  <th class="month-col">Jun</th>
+  <th class="month-col">Jul</th>
+  <th class="month-col">Aug</th>
+  <th class="month-col">Sep</th>
+  <th class="month-col">Oct</th>
+  <th class="month-col">Nov</th>
+  <th class="month-col">Dec</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="legend">
+  <span style="font-size:10px;font-weight:500;color:#363b44;letter-spacing:0.04em;text-transform:uppercase;">GeoLift</span>
+  <span class="li"><span class="ls b-xl"></span>&gt;$2M</span>
+  <span class="li"><span class="ls b-high"></span>$750k–$2M</span>
+  <span class="li"><span class="ls b-mid"></span>$300k–$750k</span>
+  <span class="li"><span class="ls b-low"></span>&lt;$300k</span>
+  <span class="li"><span class="ls" style="background:#edf7ff;border:1px dashed #7aaaf8;"></span>Post-treatment</span>
+  <span class="lsep"></span>
+  <span style="font-size:10px;font-weight:500;color:#363b44;letter-spacing:0.04em;text-transform:uppercase;">Time series</span>
+  <span class="li"><span class="ls b-ts"></span>Baseline</span>
+  <span class="li"><span class="ls" style="background:#d0fdf0;border:1px dashed #3bfac0;"></span>Post-treatment</span>
+  <span class="lsep"></span>
+  <span style="font-size:10px;font-weight:500;color:#363b44;letter-spacing:0.04em;text-transform:uppercase;">Optimization</span>
+  <span class="li"><span class="ls b-opt-spend"></span>Spend up/down</span>
+  <span class="li"><span class="ls b-opt-creative"></span>Creative / strategy</span>
+  <span class="lsep"></span>
+  <span class="li"><span class="ld" style="border-color:#0251f2;background:#edf7ff;"></span>Industry event</span>
+</div>
+
+<div class="btns">
+  <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
+</div>
+
+<p class="note">
+  <strong>Concurrency rule:</strong> PTWs count as an active test slot. At no point do more than 2 tests (including PTWs) run simultaneously. Only 1 time series runs at a time — no overlap including PTW.<br>
+  <strong>Streaming Audio</strong> moved to GeoLift (programmatic buy = geo-segmentable), freeing a time series slot in Q4 for DR Podcasts to run cleanly.<br>
+  <strong>Optimization tests</strong> layer in after baselines clear their PTW — spend up/down for the highest-OC channels, creative tests where efficiency gains are most actionable.<br>
+  <strong>High OC <span class="risk-badge">high OC</span>:</strong> NB Search Websites ($4.2M) and NB Search Domains ($2M) — a 10% holdout is ~$400k–$200k/mo foregone. Review geo design before launch.
+</p>
+
+<script>
+const MONTHS=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const NC=MONTHS.length;
+function mf(m,d){const days={Apr:30,May:31,Jun:30,Jul:31,Aug:31,Sep:30,Oct:31,Nov:30,Dec:31};return MONTHS.indexOf(m)+(d-1)/days[m];}
+function pct(f){return Math.max(0,Math.min(100,(f/NC)*100));}
+function tier(s){if(s>=2000000)return'xl';if(s>=750000)return'high';if(s>=300000)return'mid';return'low';}
+function barCls(type,s){
+  if(type==='data')return'b-data';
+  if(type==='ts')return'b-ts';
+  if(type==='opt-spend')return'b-opt-spend';
+  if(type==='opt-creative')return'b-opt-creative';
+  return'b-'+tier(s);
+}
+function postCls(type){return type==='ts'?'b-ts-post':'b-post';}
+function fmt(s){if(!s)return'';if(s>=1000000)return'$'+(s/1000000).toFixed(1)+'M';return'$'+Math.round(s/1000)+'k';}
+function snCls(type,s){if(type==='ts')return'sn-ts';return'sn-'+tier(s);}
+
+// All test segments for concurrency checker (start, end, ptw_end)
+// Concurrency timeline — each entry occupies [start, ptw_end||end]
+const ALL_TESTS=[
+  // Wave 1
+  {start:mf('May',5), end:mf('May',26), ptw:null},        // NB Search Websites
+  {start:mf('May',5), end:mf('May',26), ptw:null},        // Meta
+  // Wave 2
+  {start:mf('Jun',2), end:mf('Jun',23), ptw:null},        // NB Search Domains
+  {start:mf('Jun',2), end:mf('Jun',23), ptw:null},        // Brand Search Websites
+  // Wave 3
+  {start:mf('Jul',7), end:mf('Jul',28), ptw:null},        // YouTube paid
+  {start:mf('Jul',28), end:mf('Sep',1), ptw:mf('Sep',15)}, // YouTube Sponsorships TS + PTW
+  // Wave 4
+  {start:mf('Sep',15), end:mf('Sep',15)+21/30, ptw:null}, // Brand Search Domains
+  {start:mf('Sep',15), end:mf('Oct',20), ptw:mf('Nov',3)},// DR Podcasts TS + PTW
+  // Wave 5
+  {start:mf('Nov',3), end:mf('Nov',24), ptw:null},        // Streaming Audio GeoLift
+  {start:mf('Nov',3), end:mf('Nov',24), ptw:null},        // CTV
+  // Opt tests (after PTW clears)
+  {start:mf('Jun',23), end:mf('Jul',14), ptw:null},       // NB Search WB spend optim
+  {start:mf('Oct',20), end:mf('Nov',10), ptw:null},       // NB Search Domains spend optim
+  {start:mf('Nov',24), end:mf('Dec',15), ptw:null},       // Meta creative
+  {start:mf('Nov',24), end:mf('Dec',15), ptw:null},       // YT creative
+];
+
+// Build concurrency row data — sample at weekly intervals
+function buildConcurrencyData(){
+  const slots=[];
+  for(let t=0;t<NC;t+=1/4){
+    let count=0;
+    ALL_TESTS.forEach(test=>{
+      const effEnd=test.ptw||test.end;
+      if(t>=test.start&&t<effEnd)count++;
+    });
+    slots.push({t,count});
+  }
+  return slots;
+}
+
+const SECTIONS=[
+  {label:'Data onboarding',rows:[
+    {name:'Data onboarding',meta:'All channels · Both products',type:'data',start:mf('Apr',1),end:mf('Apr',30),spend:null,product:'both'},
+  ]},
+  {label:'Wave 1 — Lower funnel baselines (May) · 2 slots',rows:[
+    {name:'NB Search — Websites',meta:'GeoLift · 3 wk · Lower funnel · Websites',type:'geo',start:mf('May',5),end:mf('May',26),spend:4234036,product:'wb',oc:true},
+    {name:'Meta all up',meta:'GeoLift · 3 wk · Mid funnel · Both',type:'geo',start:mf('May',5),end:mf('May',26),spend:746497,product:'both'},
+  ]},
+  {label:'Wave 2 — Lower funnel baselines (Jun) · 2 slots',rows:[
+    {name:'NB Search — Domains',meta:'GeoLift · 3 wk · Lower funnel · Domains',type:'geo',start:mf('Jun',2),end:mf('Jun',23),spend:2030319,product:'domain',oc:true},
+    {name:'Brand Search — Websites',meta:'GeoLift · 2–3 wk · Lower funnel · Websites',type:'geo',start:mf('Jun',2),end:mf('Jun',23),spend:700000,product:'wb'},
+    {name:'NB Search — Websites (spend optim.)',meta:'Spend up/down · 3 wk · Post-baseline',type:'opt-spend',start:mf('Jun',23),end:mf('Jul',14),spend:4234036,product:'wb'},
+  ]},
+  {label:'Wave 3 — Mid funnel + time series handoff (Jul–Sep) · max 2 slots',rows:[
+    {name:'YouTube all up (paid)',meta:'GeoLift · 3 wk · Mid funnel · Both',type:'geo',start:mf('Jul',7),end:mf('Jul',28),spend:794163,product:'both'},
+    {name:'YouTube Sponsorships',meta:'Time series · 5 wk · Upper funnel · Both',type:'ts',start:mf('Jul',28),end:mf('Sep',1),post:mf('Sep',15),spend:773580,product:'both'},
+  ]},
+  {label:'Wave 4 — Lower funnel + time series (Sep–Nov) · max 2 slots',rows:[
+    {name:'Brand Search — Domains',meta:'GeoLift · 3 wk · Lower funnel · Domains',type:'geo',start:mf('Sep',15),end:mf('Oct',6),spend:786437,product:'domain'},
+    {name:'DR Podcasts',meta:'Time series · 5 wk + 2 wk PTW · Upper funnel · Both',type:'ts',start:mf('Sep',15),end:mf('Oct',20),post:mf('Nov',3),spend:1455181,product:'both'},
+    {name:'NB Search — Domains (spend optim.)',meta:'Spend up/down · 3 wk · Post-baseline',type:'opt-spend',start:mf('Oct',20),end:mf('Nov',10),spend:2030319,product:'domain'},
+  ]},
+  {label:'Wave 5 — Upper funnel geo + optimization (Nov–Dec) · 2 slots',rows:[
+    {name:'Streaming Audio',meta:'GeoLift · 4 wk · Upper funnel · Both',type:'geo',start:mf('Nov',3),end:mf('Dec',1),spend:320725,product:'both'},
+    {name:'CTV / OTT',meta:'GeoLift · 3–4 wk · Upper funnel · Websites',type:'geo',start:mf('Nov',3),end:mf('Dec',1),spend:672560,product:'wb'},
+    {name:'Meta (creative optim.)',meta:'Creative test · 3 wk · Post-baseline · Both',type:'opt-creative',start:mf('Nov',24),end:mf('Dec',15),spend:746497,product:'both'},
+    {name:'YouTube (creative optim.)',meta:'Creative test · 3 wk · Post-baseline · Both',type:'opt-creative',start:mf('Nov',24),end:mf('Dec',15),spend:794163,product:'both'},
+  ]},
+];
+
+const MILESTONES=[
+  {name:'Tax deadline',pos:mf('Apr',15),color:'#0251f2',bg:'#edf7ff'},
+  {name:'Small Biz Week',pos:mf('May',4),color:'#0251f2',bg:'#edf7ff'},
+  {name:'WWDC / web platform',pos:mf('Jun',9),color:'#0251f2',bg:'#edf7ff'},
+  {name:'Back-to-school site builds',pos:mf('Aug',11),color:'#0251f2',bg:'#edf7ff'},
+  {name:'Holiday commerce push',pos:mf('Oct',1),color:'#0251f2',bg:'#edf7ff'},
+  {name:'Cyber Week',pos:mf('Nov',28),color:'#0251f2',bg:'#edf7ff'},
+];
+
+function renderBar(row){
+  const l=pct(row.start).toFixed(2);
+  const w=pct(row.end-row.start).toFixed(2);
+  const cls=barCls(row.type,row.spend||0);
+  const isOpt=row.type==='opt-spend'||row.type==='opt-creative';
+  const lbl=parseFloat(w)>9?(isOpt?(row.type==='opt-spend'?'Spend optim.':'Creative test'):row.type==='ts'?'Time series':fmt(row.spend)):'';
+  let h=`<div class="bar-wrap">`;
+  if(row.post){
+    const pe=pct(row.end).toFixed(2);
+    const pw=pct(row.post-row.end).toFixed(2);
+    h+=`<div class="bar-post ${postCls(row.type)}" style="left:${pe}%;width:${pw}%;height:100%;position:absolute;border-radius:3px;"></div>`;
+  }
+  const ht=isOpt?'10px':'100%';
+  const top=isOpt?'12px':'0';
+  h+=`<div class="bar ${cls}" style="left:${l}%;width:${w}%;height:${ht};top:${top};border-radius:3px;">${lbl}</div></div>`;
+  return h;
+}
+
+function makeConcurrencyRow(){
+  const slots=buildConcurrencyData();
+  let h=`<tr class="slot-row"><td class="label-col" style="font-size:9px;color:#8995a7;padding:2px 8px;letter-spacing:0.04em;text-transform:uppercase;">Slot usage</td><td class="spend-col"></td>`;
+  h+=`<td colspan="${NC}" style="padding:2px 0;vertical-align:middle;"><div class="slot-bar-wrap">`;
+  // Render as continuous colored strip
+  slots.forEach((s,i)=>{
+    const l=pct(s.t).toFixed(2);
+    const w=pct(1/4).toFixed(2);
+    let bg='transparent';
+    if(s.count===1)bg='#ccdcfd';
+    if(s.count===2)bg='#3478f5';
+    if(s.count>2)bg='#e24b4a';
+    h+=`<div class="slot-seg" style="left:${l}%;width:${w}%;background:${bg};position:absolute;height:100%;"></div>`;
+  });
+  h+=`</div></td></tr>`;
+  return h;
+}
+
+function makeMilestoneRow(){
+  const GAP=10;
+  const placed=[];
+  MILESTONES.forEach(m=>{
+    const left=parseFloat(pct(m.pos).toFixed(2));
+    let row=0,conflict=true;
+    while(conflict){conflict=placed.filter(p=>p.row===row).some(p=>Math.abs(p.left-left)<GAP);if(conflict)row++;}
+    placed.push({...m,left,row});
+  });
+  const nr=Math.max(...placed.map(p=>p.row))+1;
+  const th=nr*28+8;
+  let h=`<tr class="milestone-row"><td class="label-col" style="font-size:10px;color:#0251f2;font-weight:500;padding:4px 8px;vertical-align:top;letter-spacing:0.03em;text-transform:uppercase;">Industry events</td><td class="spend-col"></td>`;
+  h+=`<td colspan="${NC}" style="position:relative;padding:0;height:${th}px;"><div style="position:relative;width:100%;height:${th}px;">`;
+  placed.forEach(m=>{
+    const top=m.row*28+4;
+    h+=`<div style="position:absolute;left:${m.left}%;top:${top}px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;">
+      <span style="font-size:9px;font-weight:500;color:${m.color};white-space:nowrap;background:#fff;padding:0 2px;">${m.name}</span>
+      <span style="width:7px;height:7px;border-radius:50%;border:2px solid ${m.color};background:${m.bg};flex-shrink:0;display:block;"></span>
+    </div>`;
+  });
+  h+=`</div></td></tr>`;
+  return h;
+}
+
+const tbody=document.getElementById('tbody');
+let h=makeMilestoneRow();
+h+=makeConcurrencyRow();
+
+SECTIONS.forEach(sec=>{
+  h+=`<tr class="section-header"><td colspan="${NC+2}">${sec.label}</td></tr>`;
+  sec.rows.forEach(row=>{
+    const isOpt=row.type==='opt-spend'||row.type==='opt-creative';
+    const pTag=row.product==='wb'?['#edf7ff','#0251f2','Website Builder']:row.product==='domain'?['#d0fdf0','#0f9e78','Domains']:['#f6f7f9','#586377','Both'];
+    const spendStr=row.spend?fmt(row.spend):'';
+    const nc=row.spend&&!isOpt?snCls(row.type,row.spend):'sn-low';
+    const ocB=row.oc?`<span class="risk-badge">high OC</span>`:'';
+    h+=`<tr>
+      <td class="label-col">
+        <span class="name">${row.name}${ocB}</span>
+        <span class="meta">${row.type==='ts'?'Time series':isOpt?'Optimization':'GeoLift'}&nbsp;<span style="background:${pTag[0]};color:${pTag[1]};font-size:9px;font-weight:500;padding:1px 5px;border-radius:8px;">${pTag[2]}</span></span>
+      </td>
+      <td class="spend-col ${nc}">${isOpt?'':spendStr}</td>
+      <td class="cell-span" colspan="${NC}">${renderBar(row)}</td>
+    </tr>`;
+  });
+});
+
+tbody.innerHTML=h;
+
+function exportCSV(){
+  const rows=[['Wave','Channel','Test type','Monthly spend','Spend tier','Product','Start month','End month','PTW end','High OC']];
+  SECTIONS.forEach(s=>{
+    s.rows.forEach(r=>{
+      const sm=MONTHS[Math.floor(r.start)];
+      const em=MONTHS[Math.min(Math.floor(r.end),MONTHS.length-1)];
+      const pm=r.post?MONTHS[Math.min(Math.floor(r.post),MONTHS.length-1)]:'';
+      const prod=r.product==='wb'?'Website Builder':r.product==='domain'?'Domains':'Both';
+      const t=r.spend&&r.type==='geo'?tier(r.spend):'';
+      rows.push([s.label,r.name,r.type,r.spend||'',t,prod,sm,em,pm,r.oc?'Yes':'']);
+    });
+  });
+  MILESTONES.forEach(m=>{rows.push(['Industry event',m.name,'Milestone','','','',MONTHS[Math.floor(m.pos)],'','','']);});
+  const csv=rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='squarespace_haus_roadmap_2025.csv';
+  a.click();
+}
+</script>
+</body>
+</html>
